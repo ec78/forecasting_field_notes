@@ -33,9 +33,13 @@ Manage the routine itself at
 [claude.ai/code/routines](https://claude.ai/code/routines).
 
 **Merge (or close) each week's digest PR before the next Monday run.** The
-routine only ever reads `main` — an unmerged PR is invisible to the next
-run, which will then have no idea a prior digest exists and will re-cover
-the same ground from scratch. If two digest PRs end up open at once, merging
+routine branches from `main`. Since 2026-12-07 it also lists open digest PRs
+with `gh pr list` and deduplicates against their diffs, so an unmerged week
+is no longer re-covered from scratch. But its rows still aren't on `main`,
+and each extra open PR adds to the merge conflicts below. The routine finds
+papers through the arXiv API and must read an item's abstract page before
+quoting any number from it. It needs `arxiv.org` and `export.arxiv.org` in
+the cloud environment's allowed network domains. If two digest PRs end up open at once, merging
 the second will likely hit a small conflict in `backlog.md`/
 `literature/index.md`; it's just two blocks of added rows, keep both.
 
